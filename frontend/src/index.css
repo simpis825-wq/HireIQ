@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #eef1f4;
+  --color-ink: #0f1b33;
+  --color-muted: #566277;
+  --color-line: #d3dae3;
+  --color-signal: #2b4bff;
+  --color-signal-dark: #1c36cc;
+  --color-signal-wash: #e4e9ff;
+  --color-match: #0b8a63;
+  --color-match-wash: #d9f3ea;
+  --color-amber: #9a5b00;
+  --color-amber-wash: #fdeccb;
+  --color-danger: #c2312d;
+}
+
+html { color-scheme: light; }
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+}
+h1, h2, h3 { @apply font-display; letter-spacing: -0.01em; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors
+      disabled:cursor-not-allowed disabled:opacity-50
+      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal;
+  }
+  .btn-primary { @apply bg-signal text-white hover:bg-signal-dark; }
+  .btn-ghost { @apply border border-line bg-white text-ink hover:border-ink; }
+  .btn-danger { @apply border border-danger/30 bg-white text-danger hover:bg-danger/5; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70
+      focus:border-signal focus:outline-2 focus:outline-signal/25;
+  }
+  .label { @apply mb-1 block text-sm font-medium text-ink; }
+  .panel { @apply rounded-xl border border-line bg-white; }
+  .chip { @apply inline-flex items-center gap-1 rounded-md border border-line bg-paper px-2 py-0.5 text-xs font-medium text-muted; }
+  .chip-match { @apply border-match/30 bg-match-wash text-match; }
+  .chip-amber { @apply border-amber/20 bg-amber-wash text-amber; }
+  .chip-signal { @apply border-signal/20 bg-signal-wash text-signal-dark; }
+
+  .md { @apply text-sm leading-relaxed text-ink; }
+  .md > * + * { @apply mt-3; }
+  .md h1, .md h2, .md h3 { @apply text-base font-bold; }
+  .md ul { @apply list-disc space-y-1 pl-5; }
+  .md ol { @apply list-decimal space-y-1 pl-5; }
+  .md strong { @apply font-semibold; }
+  .md a { @apply text-signal underline; }
+  .md code { @apply rounded bg-paper px-1 py-0.5 text-xs; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+.caret::after { content: ""; display: inline-block; width: 0.5ch; height: 1em; margin-left: 2px; vertical-align: text-bottom; background: var(--color-signal); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
